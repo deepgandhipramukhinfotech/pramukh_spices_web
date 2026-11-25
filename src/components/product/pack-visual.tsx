@@ -32,3 +32,18 @@ export function PackVisual({
   }
   return <DrawnPack product={product} className={className} />;
 }
+
+/**
+ * Small disclaimer chip for products without real pack artwork.
+ * Place inside a `relative` container; pass position classes via `className`.
+ */
+export function IllustrationChip({ product, className = "" }: { product: Product; className?: string }) {
+  if (product.images) return null;
+  return (
+    <span
+      className={`pointer-events-none absolute rounded-md bg-brand-ink/70 px-2 py-0.5 text-[0.625rem] font-medium tracking-wide text-white backdrop-blur-sm ${className}`}
+    >
+      For illustration only
+    </span>
+  );
+}

@@ -10,20 +10,63 @@ export function SiteHeader() {
   const pathname = usePathname();
   const [openFor, setOpenFor] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   // Menu closes on navigation because it is tied to the path it was opened on.
   const open = openFor === pathname;
 
+  // Hide while scrolling down the page, slide back in as soon as the visitor scrolls up.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
+    // The header only flips after 24px of travel from the furthest point in
+    // the current direction, so trackpad wobble and mobile bounce never make
+    // it flicker in and out.
+    let anchorY = window.scrollY;
+    let isHidden = false;
+    let frame = 0;
+    const set = (h: boolean) => {
+      isHidden = h;
+      setHidden(h);
+    };
+    const update = () => {
+      frame = 0;
+      const y = Math.max(0, window.scrollY);
+      setScrolled(y > 8);
+      if (y < 160) {
+        if (isHidden) set(false);
+        anchorY = y;
+      } else if (isHidden) {
+        if (y > anchorY) anchorY = y;
+        else if (anchorY - y > 24) {
+          set(false);
+          anchorY = y;
+        }
+      } else {
+        if (y < anchorY) anchorY = y;
+        else if (y - anchorY > 24) {
+          set(true);
+          anchorY = y;
+        }
+      }
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
+
+  // Show the header again on navigation and while the mobile menu is open.
+  const isHidden = hidden && !open;
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
-    <header className="sticky top-0 z-40">
+    <header
+      className={`sticky top-0 z-40 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform focus-within:translate-y-0 ${isHidden ? "-translate-y-full" : "translate-y-0"}`}
+    >
       <div className="bg-chilli-700 text-[0.8125rem] text-white/90">
         <div className="container-page flex h-9 items-center justify-between gap-4">
           <p className="truncate">

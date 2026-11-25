@@ -1,9 +1,11 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 const EASE = "cubic-bezier(0.16, 1, 0.3, 1)";
+
+/** Id given to the "hidden until revealed" animation, so it can always be found and cancelled. */
+const HOLD = "reveal-hold";
 
 /** Movement for each `data-reveal` variant. Opacity is handled separately. */
 const MOTION: Record<string, Keyframe[]> = {
@@ -21,13 +23,20 @@ const MOTION: Record<string, Keyframe[]> = {
  * Uses the Web Animations API instead of adding classes or attributes, so it
  * never changes markup React is hydrating (no hydration mismatches), and the
  * movement uses `fill: "backwards"` so hover transforms keep working after.
+ *
+ * Next.js keeps pages you leave in the DOM (hidden by React's <Activity>) and
+ * shows them again when you come back. So this runs once for the whole visit:
+ * one IntersectionObserver, and the hidden state lives on the element itself
+ * (an animation with id HOLD), never in per-page memory that could be lost
+ * while an element is still hidden.
  */
 export function RevealObserver() {
-  const pathname = usePathname();
-
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const done = new WeakSet<Element>();
+    const revealed = new WeakSet<Element>();
+
+    const holdOf = (el: Element) => el.getAnimations().filter((a) => a.id === HOLD);
+    const release = (el: Element) => holdOf(el).forEach((a) => a.cancel());
 
     const countUp = (el: HTMLElement) => {
       const target = Number(el.dataset.count);
@@ -44,14 +53,15 @@ export function RevealObserver() {
 
     // Start state is applied here, by script, never by CSS: if JavaScript
     // fails to load, every section simply stays visible.
-    const holds = new WeakMap<Element, Animation>();
     const hide = (el: HTMLElement) => {
+      if (holdOf(el).length) return;
       const from = el.dataset.reveal === "clip" ? { clipPath: "inset(14% 10% 14% 10% round 2rem)" } : { opacity: 0 };
-      holds.set(el, el.animate([from, from], { duration: 1, fill: "forwards" }));
+      el.animate([from, from], { duration: 1, fill: "forwards", id: HOLD });
     };
 
     const reveal = (el: HTMLElement) => {
-      holds.get(el)?.cancel();
+      revealed.add(el);
+      release(el);
       const variant = el.dataset.reveal ?? "";
       const delay = Number(getComputedStyle(el).getPropertyValue("--d")) || 0;
       if (variant === "clip") {
@@ -59,10 +69,10 @@ export function RevealObserver() {
           duration: 1400,
           delay,
           easing: "cubic-bezier(0.65, 0, 0.35, 1)",
-          fill: "both",
+          fill: "backwards",
         });
       } else {
-        el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, delay, easing: EASE, fill: "both" });
+        el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, delay, easing: EASE, fill: "backwards" });
         el.animate(MOTION[variant] ?? MOTION[""], { duration: 1000, delay, easing: EASE, fill: "backwards" });
       }
       el.querySelectorAll<HTMLElement>("[data-count]").forEach(countUp);
@@ -72,39 +82,47 @@ export function RevealObserver() {
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
-          if (!e.isIntersecting || done.has(e.target)) continue;
-          done.add(e.target);
+          if (!e.isIntersecting) continue;
           io.unobserve(e.target);
-          if (!reduce) reveal(e.target as HTMLElement);
+          if (!revealed.has(e.target)) reveal(e.target as HTMLElement);
         }
       },
-      { rootMargin: "0px 0px -10% 0px", threshold: 0.12 },
+      // threshold 0: very tall elements must still reveal as soon as they enter.
+      { rootMargin: "0px 0px -8% 0px", threshold: 0 },
     );
 
     const seen = new WeakSet<Element>();
     const scan = () =>
       document.querySelectorAll<HTMLElement>("[data-reveal]").forEach((el) => {
-        if (seen.has(el) || done.has(el)) return;
+        if (seen.has(el)) return;
         seen.add(el);
-        if (reduce) return;
+        if (reduce) {
+          revealed.add(el);
+          return;
+        }
         const r = el.getBoundingClientRect();
+        const laidOut = r.width > 0 || r.height > 0;
         // Anything already on screen when first seen (page load or client
         // navigation) has been painted: never hide it, or it would blink.
-        if (r.top < window.innerHeight && r.bottom > 0) {
-          done.add(el);
+        if (laidOut && r.top < window.innerHeight && r.bottom > 0) {
+          revealed.add(el);
           return;
         }
         hide(el);
         io.observe(el);
       });
+
     scan();
     const mo = new MutationObserver(scan);
     mo.observe(document.body, { childList: true, subtree: true });
+
     return () => {
       io.disconnect();
       mo.disconnect();
+      // Never leave anything hidden behind if this ever unmounts.
+      document.querySelectorAll("[data-reveal]").forEach(release);
     };
-  }, [pathname]);
+  }, []);
 
   return null;
 }

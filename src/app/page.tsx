@@ -1,8 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
+import { BestsellerStage } from "@/components/home/bestseller-stage";
+import { CollectionShowcase } from "@/components/home/collection-showcase";
 import { HeroBanners } from "@/components/home/hero-banners";
-import { ProductCard } from "@/components/product/product-card";
+import { LeaderVisual } from "@/components/home/leader-visual";
+import { SpiceBoxFaq } from "@/components/home/spice-box-faq";
+import { ProcessSteps } from "@/components/home/process-steps";
 import { PackVisual } from "@/components/product/pack-visual";
+import { ProductHotspot } from "@/components/product/product-hotspot";
 import { RecipeCard } from "@/components/resources/cards";
 import { Certifications } from "@/components/site/certifications";
 import { ArrowLink } from "@/components/ui/arrow-link";
@@ -25,18 +30,11 @@ const promises: { icon: IconName; title: string; body: string }[] = [
 
 const worldOfSpices = [
   { name: "Turmeric", slug: "turmeric-powder", image: "/images/scoop-turmeric.webp", tint: "#f2b705", line: "Golden haldi with natural curcumin." },
-  { name: "Red Chilli", slug: "kashmiri-chilli-powder", image: "/images/scoop-chilli.webp", tint: "#d3272c", line: "Three heats, one deep red colour." },
+  { name: "Red Chilli", slug: "kashmiri-chilli-powder", image: "/images/scoop-red-chilli.webp", tint: "#d3272c", line: "Three heats, one deep red colour." },
   { name: "Coriander", slug: "coriander-powder", image: "/images/scoop-coriander.webp", tint: "#8a9a3b", line: "Citrusy dhaniya that thickens gravies." },
   { name: "Cumin", slug: "cumin-powder", image: "/images/scoop-cumin.webp", tint: "#8b5a2b", line: "Smoky, nutty jeera for dal and raita." },
 ];
 
-const process = [
-  { title: "Source", body: "Raw spice bought from trusted farms and mandis in growing regions." },
-  { title: "Clean & grade", body: "Machine-cleaned, sieved and hand-sorted to remove stones, dust and stems." },
-  { title: "Cold grind", body: "Temperature-controlled milling keeps essential oils and colour intact." },
-  { title: "Test", body: "Each batch is checked for colour, moisture, aroma and taste." },
-  { title: "Seal", body: "Packed in multi-layer zip pouches in a hygienic facility." },
-];
 
 export default function Home() {
   const categoryPreview = {
@@ -133,13 +131,17 @@ export default function Home() {
           >
             The spices every Indian kitchen reaches for daily, in 200 g, 500 g and 1 kg zip pouches.
           </SectionHeading>
-          <div className="mt-12 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3 xl:grid-cols-6">
+          {/* Every scoop peeks out to the left, so each gap holds at most one
+              scoop whether the row has 2, 3 or 6 cards. */}
+          <div className="mt-14 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-6 lg:gap-x-5">
             {featuredProducts.map((p) => (
-              <ProductCard key={p.slug} product={p} />
+              <BestsellerStage key={p.slug} product={p} side="left" />
             ))}
           </div>
         </div>
       </section>
+
+      <CollectionShowcase />
 
       {/* World of spices */}
       <section className="relative overflow-hidden py-20 sm:py-28">
@@ -149,7 +151,7 @@ export default function Home() {
           </SectionHeading>
           <ul className="mt-14 grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4">
             {worldOfSpices.map((w, i) => (
-              <li key={w.name} data-reveal style={stagger(i)}>
+              <li key={w.name} data-reveal style={stagger(i)} className="relative">
                 <Link href={`/products/${w.slug}`} className="group flex flex-col items-center text-center">
                   <div className="relative flex aspect-square w-full items-center justify-center">
                     <span className="absolute inset-[12%] rounded-full transition duration-700 group-hover:scale-110" style={{ background: `radial-gradient(circle, color-mix(in oklab, ${w.tint} 30%, white) 0%, transparent 70%)` }} />
@@ -158,6 +160,10 @@ export default function Home() {
                   <h3 className="mt-4 font-display text-xl font-bold text-brand-ink group-hover:text-chilli-600">{w.name}</h3>
                   <p className="mt-1 max-w-[26ch] text-sm text-muted">{w.line}</p>
                 </Link>
+                {/* quick-look dot on the powder in the scoop (same square as the image) */}
+                <div className="pointer-events-none absolute inset-x-0 top-0 aspect-square [&>*]:pointer-events-auto">
+                  <ProductHotspot slug={w.slug} x="38%" y="54%" side={i % 2 ? "left" : "right"} tone="dark" />
+                </div>
               </li>
             ))}
           </ul>
@@ -166,7 +172,7 @@ export default function Home() {
 
       {/* Full-bleed image band */}
       <section className="relative isolate flex min-h-[70vh] items-center overflow-hidden">
-        <Image src="/images/spice-spoons.webp" alt="Spoons of Indian spices: coriander, chilli, cumin, turmeric and pepper" fill sizes="100vw" className="parallax -z-10 scale-125 object-cover" />
+        <Image src="/images/golden-spices.webp" alt="Whole Indian spices in warm light" fill sizes="100vw" className="parallax -z-10 scale-125 object-cover" />
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(20_8_4/0.85)_0%,rgb(20_8_4/0.55)_50%,rgb(20_8_4/0.1)_100%)]" />
         <div className="container-page py-24 text-white">
           <p data-reveal className="eyebrow-light">A pinch of truth</p>
@@ -184,13 +190,7 @@ export default function Home() {
 
       {/* Story */}
       <section className="container-page grid items-center gap-12 overflow-x-clip py-20 sm:py-28 lg:grid-cols-2">
-        <div data-reveal="scale" className="relative mx-auto aspect-square w-full max-w-md">
-          <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,#f22d3a_0%,#c8161f_55%,#8f1218_100%)]" />
-          <Sunburst color="#fff" rays={18} className="absolute inset-0 size-full rounded-full opacity-25 motion-safe:animate-[spin_90s_linear_infinite]" />
-          <div className="absolute inset-[18%] flex items-center justify-center rounded-full bg-white p-8 shadow-2xl">
-            <Image src="/brand/pramukh-logo.svg" alt="Pramukh logo" width={2944} height={1841} unoptimized className="w-full" />
-          </div>
-        </div>
+        <LeaderVisual />
         <div>
           <p className="eyebrow">“Pramukh” means leader</p>
           <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-brand-ink sm:text-4xl">
@@ -201,16 +201,24 @@ export default function Home() {
             For over a decade we have earned the trust of families, retailers and importers by delivering the same
             authentic taste in every pack.
           </p>
-          <dl className="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-4">
-            {[
-              { k: `${2026 - company.since}+`, v: "Years" },
-              { k: `${products.length}+`, v: "Products" },
-              { k: `${company.exportMarkets.length}`, v: "Export markets" },
-              { k: `${company.certifications.length}`, v: "Certifications" },
-            ].map((s) => (
-              <div key={s.v} className="border-l-2 border-chilli-600 pl-4">
-                <dt className="text-xs uppercase tracking-widest text-muted">{s.v}</dt>
-                <dd className="mt-1 font-display text-3xl font-extrabold tabular-nums text-brand-ink" data-reveal data-count={parseInt(s.k)} data-suffix={s.k.endsWith("+") ? "+" : ""}>{s.k}</dd>
+          {/* Number first, label under it: numbers line up however long the label is. */}
+          <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
+            {(
+              [
+                { k: `${2026 - company.since}+`, v: "Years", icon: "clock" },
+                { k: `${products.length}+`, v: "Products", icon: "leaf" },
+                { k: `${company.exportMarkets.length}`, v: "Export markets", icon: "globe" },
+                { k: `${company.certifications.length}`, v: "Certifications", icon: "shield" },
+              ] as const
+            ).map((s) => (
+              <div key={s.v} className="group flex flex-col-reverse justify-end gap-1.5 bg-white px-5 py-5 transition-colors hover:bg-chilli-50">
+                <dt className="text-[0.6875rem] font-semibold uppercase leading-snug tracking-wider text-muted">{s.v}</dt>
+                <dd className="flex items-center justify-between gap-2">
+                  <span className="font-display text-3xl font-extrabold leading-none tabular-nums text-brand-ink" data-reveal data-count={parseInt(s.k)} data-suffix={s.k.endsWith("+") ? "+" : ""}>
+                    {s.k}
+                  </span>
+                  <Icon name={s.icon} className="size-5 text-chilli-600/70 transition-colors group-hover:text-chilli-600" />
+                </dd>
               </div>
             ))}
           </dl>
@@ -220,23 +228,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Process */}
-      <section className="relative isolate overflow-hidden bg-brand-ink py-20 text-white sm:py-24">
-        <Image src="/images/golden-spices.webp" alt="" fill sizes="100vw" className="parallax -z-20 scale-125 object-cover" />
-        <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(26_14_6/0.82)_0%,rgb(26_14_6/0.9)_60%,rgb(26_14_6/0.96)_100%)]" />
-        <div className="container-page relative">
-          <SectionHeading tone="dark" eyebrow="From farm to pack" title="Five steps between the field and your kitchen" />
-          <ol className="mt-12 grid gap-px overflow-hidden rounded-3xl bg-white/10 sm:grid-cols-2 lg:grid-cols-5">
-            {process.map((s, i) => (
-              <li key={s.title} data-reveal style={stagger(i)} className="bg-[#1d130c]/80 p-6 backdrop-blur-sm">
-                <span className="font-display text-sm font-bold tabular-nums text-haldi-400">Step {i + 1}</span>
-                <h3 className="mt-3 font-display text-lg font-semibold">{s.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-white/70">{s.body}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      <ProcessSteps />
 
       {/* Recipes */}
       <section className="container-page py-20 sm:py-24">
@@ -276,6 +268,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <SpiceBoxFaq />
 
       {/* CTA */}
       <section className="container-page mt-20">

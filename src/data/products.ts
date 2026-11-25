@@ -82,22 +82,6 @@ const slugify = (s: string) =>
 
 const featured: Product[] = [
   {
-    slug: "turmeric-powder",
-    name: "Turmeric Powder",
-    hindi: "हल्दी पाउडर",
-    category: "ground-spices",
-    sizes: ["200 g", "500 g", "1 kg"],
-    claims: ["Pure", "Fresh", "Natural"],
-    ingredients: "Turmeric",
-    description:
-      "Bright, earthy haldi ground from sun-dried turmeric fingers. Its natural curcumin gives a deep golden colour to dals, sabzis and the evening glass of haldi doodh.",
-    uses: ["Dal tadka and sabzi", "Haldi doodh", "Pickles and marinades", "Rice and pulao"],
-    swatch: "#f2b705",
-    images: img("turmeric-powder"),
-    scoop: "/images/scoop-turmeric.webp",
-    featured: true,
-  },
-  {
     slug: "premium-chilli-powder",
     name: "Premium Chilli Powder",
     hindi: "प्रीमियम मिर्च पाउडर",
@@ -110,9 +94,31 @@ const featured: Product[] = [
     uses: ["Curries and gravies", "Chutneys", "Farsan and namkeen", "Tadka"],
     swatch: "#c8161f",
     images: img("premium-chilli-powder"),
-    scoop: "/images/scoop-chilli.webp",
+    scoop: "/images/scoop-red-chilli.webp",
     featured: true,
   },
+  {
+    slug: "turmeric-powder",
+    name: "Turmeric Powder",
+    hindi: "हल्दी पाउडर",
+    category: "ground-spices",
+    sizes: ["200 g", "500 g", "1 kg"],
+    claims: ["Pure", "Fresh", "Natural"],
+    ingredients: "Turmeric",
+    description:
+      "Bright, earthy haldi ground from sun-dried turmeric fingers. Its natural curcumin gives a deep golden colour to dals, sabzis and the evening glass of haldi doodh.",
+    uses: [
+      "Dal tadka and sabzi",
+      "Haldi doodh",
+      "Pickles and marinades",
+      "Rice and pulao",
+    ],
+    swatch: "#f2b705",
+    images: img("turmeric-powder"),
+    scoop: "/images/scoop-turmeric.webp",
+    featured: true,
+  },
+
   {
     slug: "hot-chilli-powder",
     name: "Hot Chilli Powder",
@@ -123,10 +129,37 @@ const featured: Product[] = [
     ingredients: "Red Chilli",
     description:
       "For kitchens that like it fiery. Made from high-pungency chillies for a sharp, clean heat that holds through long cooking.",
-    uses: ["Kolhapuri and Andhra curries", "Misal and usal", "Spicy chutneys", "Marinades"],
+    uses: [
+      "Kolhapuri and Andhra curries",
+      "Misal and usal",
+      "Spicy chutneys",
+      "Marinades",
+    ],
     swatch: "#a5121a",
     images: img("hot-chilli-powder"),
-    scoop: "/images/scoop-chilli.webp",
+    scoop: "/images/scoop-red-chilli.webp",
+    featured: true,
+  },
+
+  {
+    slug: "coriander-powder",
+    name: "Coriander Powder",
+    hindi: "धनिया पाउडर",
+    category: "ground-spices",
+    sizes: ["200 g", "500 g", "1 kg"],
+    claims: ["Pure", "Fresh", "Aromatic"],
+    ingredients: "Coriander",
+    description:
+      "Dhaniya ground from cleaned coriander seeds. Citrusy and warm, it thickens gravies and rounds out every masala.",
+    uses: [
+      "Gravies and curries",
+      "Dry sabzi",
+      "Chaat and raita",
+      "Spice blends",
+    ],
+    swatch: "#8a9a3b",
+    images: img("coriander-powder"),
+    scoop: "/images/scoop-coriander.webp",
     featured: true,
   },
   {
@@ -139,26 +172,15 @@ const featured: Product[] = [
     ingredients: "Kashmiri Red Chilli",
     description:
       "Gentle heat with a deep, natural red colour. The chilli behind restaurant-style butter masala, tandoori marinades and rogan josh.",
-    uses: ["Tandoori marinades", "Paneer and butter masala", "Rogan josh", "Colour for tadka"],
+    uses: [
+      "Tandoori marinades",
+      "Paneer and butter masala",
+      "Rogan josh",
+      "Colour for tadka",
+    ],
     swatch: "#d3272c",
     images: img("kashmiri-chilli-powder"),
-    scoop: "/images/scoop-chilli.webp",
-    featured: true,
-  },
-  {
-    slug: "coriander-powder",
-    name: "Coriander Powder",
-    hindi: "धनिया पाउडर",
-    category: "ground-spices",
-    sizes: ["200 g", "500 g", "1 kg"],
-    claims: ["Pure", "Fresh", "Aromatic"],
-    ingredients: "Coriander",
-    description:
-      "Dhaniya ground from cleaned coriander seeds. Citrusy and warm, it thickens gravies and rounds out every masala.",
-    uses: ["Gravies and curries", "Dry sabzi", "Chaat and raita", "Spice blends"],
-    swatch: "#8a9a3b",
-    images: img("coriander-powder"),
-    scoop: "/images/scoop-coriander.webp",
+    scoop: "/images/scoop-red-chilli.webp",
     featured: true,
   },
   {
@@ -286,18 +308,35 @@ const wholeRows: Row[] = [
   ["Pure Spanish Saffron", ["1 g"], "#c2351f"],
 ];
 
-const copy: Record<CategoryId, (n: string) => Pick<Product, "description" | "uses">> = {
+const copy: Record<
+  CategoryId,
+  (n: string) => Pick<Product, "description" | "uses">
+> = {
   "ground-spices": (n) => ({
     description: `Pramukh ${n} is cold-ground in small batches from cleaned, graded raw spice, so the colour, aroma and natural oils stay in the pack.`,
-    uses: ["Everyday curries and dals", "Dry sabzi", "Marinades", "Home spice blends"],
+    uses: [
+      "Everyday curries and dals",
+      "Dry sabzi",
+      "Marinades",
+      "Home spice blends",
+    ],
   }),
   "blend-spices": (n) => ({
     description: `Pramukh ${n} is blended from whole spices, roasted and ground to a time-tested recipe. Every batch is tasted against the last, so your dish tastes the same every time.`,
-    uses: ["Add while sautéing onion and tomato", "Finish with a pinch for aroma", "Snacks and street food"],
+    uses: [
+      "Add while sautéing onion and tomato",
+      "Finish with a pinch for aroma",
+      "Snacks and street food",
+    ],
   }),
   "whole-spices": (n) => ({
     description: `Pramukh ${n} is machine-cleaned, hand-sorted and hygienically packed to keep its natural aroma, colour and essential oils intact until you open the pack.`,
-    uses: ["Tempering and tadka", "Biryani and pulao", "Home-ground masalas", "Pickles"],
+    uses: [
+      "Tempering and tadka",
+      "Biryani and pulao",
+      "Home-ground masalas",
+      "Pickles",
+    ],
   }),
 };
 
@@ -323,7 +362,10 @@ export const products: Product[] = all.filter(
   (p, i) => all.findIndex((q) => q.slug === p.slug) === i,
 );
 
-export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
-export const getCategory = (id: CategoryId) => categories.find((c) => c.id === id)!;
+export const getProduct = (slug: string) =>
+  products.find((p) => p.slug === slug);
+export const getCategory = (id: CategoryId) =>
+  categories.find((c) => c.id === id)!;
 export const featuredProducts = products.filter((p) => p.featured);
-export const productsIn = (id: CategoryId) => products.filter((p) => p.category === id);
+export const productsIn = (id: CategoryId) =>
+  products.filter((p) => p.category === id);

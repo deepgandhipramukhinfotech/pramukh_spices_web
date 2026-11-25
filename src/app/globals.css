@@ -218,3 +218,111 @@ h3 {
 .marquee:hover .marquee-track {
   animation-play-state: paused;
 }
+
+/* ---------- Farm-to-pack trail: draws in left to right on scroll ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .process-trail {
+      animation: pk-wipe linear both;
+      animation-timeline: view();
+      animation-range: entry 30% cover 50%;
+    }
+  }
+}
+@keyframes pk-wipe {
+  from {
+    clip-path: inset(-20% 100% -20% 0);
+  }
+  to {
+    clip-path: inset(-20% 0 -20% 0);
+  }
+}
+
+/* ---------- Drift: layers move at their own speed on scroll ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .drift {
+      animation: pk-drift linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+  }
+}
+@keyframes pk-drift {
+  from {
+    translate: 0 calc(var(--drift, 8%) * -1);
+  }
+  to {
+    translate: 0 var(--drift, 8%);
+  }
+}
+
+/* ---------- Export map: flowing routes, travelling light, pulsing pins ---------- */
+.export-flow {
+  animation: pk-flow 1.6s linear infinite;
+}
+.export-travel {
+  offset-rotate: 0deg;
+  animation: pk-travel 3.6s cubic-bezier(0.45, 0, 0.55, 1) infinite both;
+}
+.export-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pk-ping 2.4s ease-out infinite;
+}
+@keyframes pk-flow {
+  to {
+    stroke-dashoffset: -10;
+  }
+}
+@keyframes pk-travel {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  10%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+@keyframes pk-ping {
+  from {
+    scale: 1;
+    opacity: 0.9;
+  }
+  to {
+    scale: 2.6;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .export-travel {
+    display: none;
+  }
+}
+/* Map labels stay readable when the map is drawn small on phones. */
+.export-label {
+  font-size: 5.2px;
+}
+@media (width < 40rem) {
+  .export-label {
+    font-size: 9px;
+  }
+}
+
+/* Product hotspot: a soft "breathing" halo around the dot. */
+@keyframes pk-breathe {
+  0% {
+    scale: 1;
+    opacity: 0.7;
+  }
+  70%,
+  100% {
+    scale: 1.9;
+    opacity: 0;
+  }
+}

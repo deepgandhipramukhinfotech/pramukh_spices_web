@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ValuesBento } from "@/components/about/values-bento";
 import { Certifications } from "@/components/site/certifications";
 import { IconBadge } from "@/components/ui/icon-badge";
-import { Icon, type IconName } from "@/components/ui/icons";
+import { Icon } from "@/components/ui/icons";
 import { PageHero, SectionHeading } from "@/components/ui/section-heading";
 import { Sunburst } from "@/components/ui/sunburst";
 import { featuredProducts, products } from "@/data/products";
@@ -28,13 +29,6 @@ const reasons = [
   { title: "Customer-focused service", body: "Responsive support for distributors, retailers and private-label buyers." },
 ];
 
-const values: { icon: IconName; title: string }[] = [
-  { icon: "leaf", title: "Purity" },
-  { icon: "snow", title: "Freshness" },
-  { icon: "shield", title: "100% Hygiene" },
-  { icon: "medal", title: "Trusted Quality" },
-  { icon: "globe", title: "Global Export" },
-];
 
 export default function AboutPage() {
   return (
@@ -100,20 +94,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Quality wheel */}
-      <section className="container-page py-20 text-center">
-        <SectionHeading eyebrow="What we stand for" title="Quality means everything" align="center">
-          Five promises behind every Pramukh pack.
-        </SectionHeading>
-        <ul className="mx-auto mt-12 grid max-w-4xl grid-cols-2 gap-4 sm:grid-cols-5">
-          {values.map((v, i) => (
-            <li key={v.title} data-reveal="scale" style={stagger(i)} className="flex flex-col items-center gap-3 rounded-3xl border border-line bg-white p-6">
-              <IconBadge icon={v.icon} size="lg" tone="soft" />
-              <span className="font-display text-sm font-semibold text-brand-ink">{v.title}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <ValuesBento />
 
       {/* Why choose */}
       <section className="bg-brand-ink py-20 text-white">

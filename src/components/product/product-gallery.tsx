@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import type { Product } from "@/data/products";
 import { PACK_SIZE } from "@/lib/media";
-import { PackVisual } from "./pack-visual";
+import { IllustrationChip, PackVisual } from "./pack-visual";
 
 const ZOOM = 2.6;
 
@@ -78,6 +78,7 @@ export function ProductGallery({ product }: { product: Product }) {
               <PackVisual product={product} eager />
             </div>
           </div>
+          <IllustrationChip product={product} className="left-4 top-4 px-2.5 py-1 text-xs" />
           {hint}
         </div>
         <figcaption className="mt-3 text-center text-xs text-muted">

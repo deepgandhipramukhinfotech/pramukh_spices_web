@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
+import { ProductHotspot } from "@/components/product/product-hotspot";
 import { Sunburst } from "@/components/ui/sunburst";
 
 type Pack = { slug: string; name: string; x: string; y: string; rotate: number; scale: number; z: number };
@@ -49,7 +50,7 @@ const banners: Banner[] = [
     cta: { href: "/resources/blog/kashmiri-vs-hot-chilli", label: "Which chilli when?" },
     secondary: { href: "/products/hot-chilli-powder", label: "Shop Hot Chilli" },
     theme: "maroon",
-    scoop: "/images/scoop-chilli.webp",
+    scoop: "/images/scoop-red-chilli.webp",
     packs: [
       { slug: "premium-chilli-powder", name: "Premium Chilli Powder", x: "2%", y: "16%", rotate: -6, scale: 0.86, z: 1 },
       { slug: "hot-chilli-powder", name: "Hot Chilli Powder", x: "31%", y: "2%", rotate: 2, scale: 1, z: 3 },
@@ -237,6 +238,23 @@ export function HeroBanners() {
                       </Link>
                     </div>
                   ))}
+                  {/* quick-look hotspots, one per pack, set in the pack's outer top
+                      corner (on the coloured band, clear of the logo and label). */}
+                  {b.packs.map((p) => {
+                    const left = parseFloat(p.x) < 20; // left-hand pack: use its left corner
+                    const inset = (1 - p.scale) / 2; // packs are scaled about their centre
+                    const across = left ? inset + 0.17 : 1 - inset - 0.17; // share of pack width
+                    return (
+                      <ProductHotspot
+                        key={`${p.slug}-hot`}
+                        slug={p.slug}
+                        x={`calc(${p.x} + ${(40 * across).toFixed(1)}%)`}
+                        y={`calc(${p.y} + ${(70 * (inset + 0.11)).toFixed(1)}%)`}
+                        side={parseFloat(p.x) >= 50 ? "left" : "right"}
+                        disabled={!active}
+                      />
+                    );
+                  })}
                   {b.scoop && (
                     <Image
                       src={b.scoop}

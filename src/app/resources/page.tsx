@@ -5,14 +5,20 @@ import { posts, recipes } from "@/data/resources";
 
 export const metadata: Metadata = {
   title: "Recipes & Blog",
-  description: "Indian recipes made with Pramukh spices, and guides to choosing, using and storing spices.",
+  description:
+    "Indian recipes made with Pramukh spices, and guides to choosing, using and storing spices.",
 };
 
 export default function ResourcesPage() {
   return (
     <>
-      <PageHero image="/images/turmeric-mound.webp" eyebrow="Resources" title="Recipes and stories from the spice box">
-        Everyday Indian recipes made with Pramukh spices, plus simple guides to choosing and storing them.
+      <PageHero
+        image="/images/turmeric-mound.webp"
+        eyebrow="Resources"
+        title="Recipes and stories from the pramukh spice box"
+      >
+        Everyday Indian recipes made with Pramukh spices, plus simple guides to
+        choosing and storing them.
       </PageHero>
 
       <section id="recipes" className="container-page scroll-mt-32 py-16">

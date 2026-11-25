@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { Product } from "@/data/products";
 import { SCOOP_SIZE } from "@/lib/media";
-import { PackVisual } from "./pack-visual";
+import { IllustrationChip, PackVisual } from "./pack-visual";
 import { SizePicker } from "./size-picker";
 
 /**
@@ -46,6 +46,7 @@ export function ProductCard({ product }: { product: Product }) {
             Bestseller
           </span>
         )}
+        <IllustrationChip product={product} className="bottom-2 left-2" />
         <button
           type="button"
           onClick={() => setQuickView(true)}
@@ -111,10 +112,11 @@ function QuickView({
       className="m-auto w-[min(860px,calc(100vw-2rem))] rounded-3xl bg-white p-0 shadow-2xl backdrop:bg-brand-ink/60 backdrop:backdrop-blur-sm"
     >
       <div className="grid gap-6 p-6 sm:grid-cols-2 sm:p-8">
-        <div className="flex aspect-square items-center justify-center rounded-2xl bg-cream">
+        <div className="relative flex aspect-square items-center justify-center rounded-2xl bg-cream">
           <div className="h-[86%]">
             <PackVisual product={product} sizes="400px" eager />
           </div>
+          <IllustrationChip product={product} className="bottom-3 left-3" />
         </div>
         <div className="flex flex-col">
           <h2 className="font-display text-xl font-semibold tracking-tight text-brand-ink">{product.name}</h2>

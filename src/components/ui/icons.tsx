@@ -11,6 +11,9 @@ const paths = {
   mail: "M3 6h18v12H3V6Zm0 0 9 7 9-7",
   clock: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 4v5l3 2",
   arrow: "M5 12h14m-6-6 6 6-6 6",
+  pouch: "M7 3h10l.6 16.2a1.8 1.8 0 0 1-1.8 1.8H8.2a1.8 1.8 0 0 1-1.8-1.8L7 3Zm0 3.5h10M9.5 13h5",
+  store: "M4 9 5.5 4h13L20 9M4 9v11h16V9M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0M10 20v-5h4v5",
+  certificate: "M4 4h16v11H4V4Zm4 4h8m-8 3h4m5 1.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-1.2 3.6L15 21l1-.8 1 .8-.8-4.9",
 } as const;
 
 export type IconName = keyof typeof paths;
