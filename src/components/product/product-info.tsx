@@ -1,11 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import type { Category, Product } from "@/data/products";
-import { company } from "@/data/site";
-import { Icon, type IconName } from "@/components/ui/icons";
+import { whatsappUrl } from "@/data/site";
+import { AddToEnquiry } from "@/components/enquiry/add-to-enquiry";
+import { FlavourProfile } from "./flavour-profile";
+import { Icon, WhatsAppIcon, type IconName } from "@/components/ui/icons";
 import { SCOOP_SIZE } from "@/lib/media";
 import { SizePicker } from "./size-picker";
 
@@ -20,7 +21,6 @@ const trust: { icon: IconName; label: string }[] = [
 export function ProductInfo({ product, category }: { product: Product; category: Category }) {
   const [size, setSize] = useState(product.sizes[0]);
   const ingredients = product.ingredients ?? product.name.replace(/ (Powder|Whole|Seeds?)$/i, "");
-  const enquiry = `/contact?product=${product.slug}&size=${encodeURIComponent(size)}`;
 
   return (
     <div>
@@ -52,13 +52,19 @@ export function ProductInfo({ product, category }: { product: Product; category:
       <SizePicker sizes={product.sizes} value={size} onChange={setSize} large className="mt-3" />
 
       <div className="mt-7 grid gap-3 sm:grid-cols-2">
-        <Link href={enquiry} className="btn btn-primary py-3.5">
-          Enquire for {size}
-        </Link>
-        <a href={company.phone.href} className="btn border-2 border-brand-ink text-brand-ink hover:bg-brand-ink hover:text-white">
-          <Icon name="phone" className="size-4" /> Call to order
+        <AddToEnquiry slug={product.slug} size={size} className="py-3.5" />
+        <a
+          href={whatsappUrl(`Hello, I would like details for Pramukh ${product.name} (${size}).`)}
+          target="_blank"
+          rel="noreferrer"
+          className="btn border-2 border-brand-ink text-brand-ink hover:bg-brand-ink hover:text-white"
+        >
+          <WhatsAppIcon className="size-4" /> Ask on WhatsApp
         </a>
       </div>
+      <p className="mt-3 text-xs text-muted">Add several products and sizes, then send them in one trade enquiry.</p>
+
+      <FlavourProfile slug={product.slug} />
 
       <ul className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {trust.map((t) => (
@@ -85,11 +91,6 @@ export function ProductInfo({ product, category }: { product: Product; category:
           <p>{ingredients}</p>
           <p className="mt-2 text-sm text-muted">No added colour, flavour or preservatives.</p>
         </Accordion>
-        {product.images && (
-          <Accordion title="Nutrition facts">
-            <Image src={product.images.nutrition} alt={`Nutrition facts for Pramukh ${product.name}`} width={1600} height={1600} sizes="(min-width: 1024px) 560px, 100vw" className="w-full rounded-xl border border-line" />
-          </Accordion>
-        )}
         <Accordion title="Best used for">
           <ul className="grid gap-2 sm:grid-cols-2">
             {product.uses.map((u) => (

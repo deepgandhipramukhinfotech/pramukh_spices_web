@@ -19,6 +19,7 @@ export function ProductGallery({ product }: { product: Product }) {
   const views: View[] = product.images
     ? [
         { key: "front", label: "Front", src: product.images.front, w: PACK_SIZE.width, h: PACK_SIZE.height },
+        ...(product.gallery ?? []).map((g) => ({ key: g.src, label: g.label, src: g.src, w: 1200, h: 1200 })),
         { key: "back", label: "Back", src: product.images.back, w: PACK_SIZE.width, h: PACK_SIZE.height },
         { key: "nutrition", label: "Nutrition facts", src: product.images.nutrition, w: 1600, h: 1600 },
       ]
@@ -131,7 +132,7 @@ export function ProductGallery({ product }: { product: Product }) {
             quality={90}
             preload
             draggable={false}
-            className="h-[88%] w-auto select-none object-contain transition-transform duration-200 ease-out will-change-transform"
+            className={`${view.w === 1200 ? "h-full w-full object-cover" : "h-[88%] w-auto object-contain"} select-none transition-transform duration-200 ease-out will-change-transform`}
             style={zoomStyle}
           />
         </div>

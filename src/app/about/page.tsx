@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { MissionVision } from "@/components/about/mission-vision";
 import { ValuesBento } from "@/components/about/values-bento";
 import { Certifications } from "@/components/site/certifications";
-import { IconBadge } from "@/components/ui/icon-badge";
 import { Icon } from "@/components/ui/icons";
 import { PageHero, SectionHeading } from "@/components/ui/section-heading";
 import { Sunburst } from "@/components/ui/sunburst";
@@ -42,7 +42,7 @@ export default function AboutPage() {
       <section className="container-page grid gap-12 py-20 lg:grid-cols-[1.1fr_1fr] lg:items-center">
         <div data-reveal="left" className="space-y-5 text-lg leading-relaxed text-brand-ink/80">
           <p className="eyebrow">Our story</p>
-          <h2 className="font-display text-3xl font-bold tracking-tight text-brand-ink sm:text-4xl">
+          <h2 className="font-serif text-3xl font-semibold tracking-[-0.01em] text-brand-ink sm:text-4xl">
             Born in Gujarat, trusted around the world
           </h2>
           <p>
@@ -78,21 +78,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Mission & vision */}
-      <section className="bg-blush py-20">
-        <div className="container-page grid gap-6 md:grid-cols-2">
-          {[
-            { icon: "medal" as const, title: "Our mission", body: "To deliver authentic Indian food products with superior quality, freshness and customer satisfaction." },
-            { icon: "globe" as const, title: "Our vision", body: "To become a globally recognised leader in food manufacturing and exports through innovation, quality and trust." },
-          ].map((m, i) => (
-            <div key={m.title} data-reveal style={stagger(i)} className="rounded-[2rem] border border-line bg-white p-8 sm:p-10">
-              <IconBadge icon={m.icon} size="lg" />
-              <h2 className="mt-6 font-display text-2xl font-bold text-brand-ink">{m.title}</h2>
-              <p className="mt-3 text-lg leading-relaxed text-muted">{m.body}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      <MissionVision />
 
       <ValuesBento />
 
@@ -126,7 +112,7 @@ export default function AboutPage() {
           <div className="relative grid gap-10 lg:grid-cols-2 lg:items-center">
             <div>
               <p className="eyebrow-light">Global export presence</p>
-              <h2 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">
+              <h2 className="mt-3 font-serif text-3xl font-semibold tracking-[-0.01em] sm:text-4xl">
                 Your trusted partner for authentic Indian products
               </h2>
               <p className="mt-4 text-lg text-white/85">

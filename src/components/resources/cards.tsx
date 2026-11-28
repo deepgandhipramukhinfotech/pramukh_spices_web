@@ -11,11 +11,14 @@ export function CoverArt({
   tint,
   slugs,
   photo,
+  corner = false,
   className = "",
 }: {
   tint: string;
   slugs: string[];
   photo?: string;
+  /** Packs small in the bottom-right corner, so a dish photo stays visible. */
+  corner?: boolean;
   className?: string;
 }) {
   const packs = slugs.map(getProduct).filter((p) => p?.images).slice(0, 3);
@@ -32,7 +35,7 @@ export function CoverArt({
       ) : (
         <Sunburst color="#fff" rays={18} className="absolute inset-0 size-full opacity-35" />
       )}
-      <div className="relative mb-[5%] flex h-[78%] items-end">
+      <div className={corner ? "absolute bottom-[5%] right-[4%] flex h-[52%] items-end" : "relative mb-[5%] flex h-[78%] items-end"}>
         {packs.map((p, i) => (
           <Image
             key={p!.slug}
@@ -40,7 +43,7 @@ export function CoverArt({
             alt=""
             {...PACK_SIZE}
             sizes="160px"
-            className={`-mx-4 aspect-[995/1400] w-auto max-w-none shrink-0 object-contain drop-shadow-[0_14px_16px_rgb(0_0_0/0.3)] ${
+            className={`${corner ? "-mx-3" : "-mx-4"} aspect-[995/1400] w-auto max-w-none shrink-0 object-contain drop-shadow-[0_14px_16px_rgb(0_0_0/0.3)] ${
               packs.length > 1 && i === 1 ? "z-10 h-full" : "h-[86%]"
             } ${i === 0 && packs.length > 1 ? "-rotate-6" : ""} ${i === 2 ? "rotate-6" : ""}`}
           />
@@ -87,7 +90,7 @@ export function RecipeCard({ recipe }: { recipe: Recipe }) {
       title={recipe.title}
       excerpt={recipe.excerpt}
       meta={`${recipe.time} · Serves ${recipe.serves} · ${recipe.level}`}
-      cover={<CoverArt tint={recipe.tint} slugs={recipe.uses} className="h-56" />}
+      cover={<CoverArt tint={recipe.tint} slugs={recipe.uses} photo={recipe.photo} corner={!!recipe.photo} className="h-56" />}
     />
   );
 }

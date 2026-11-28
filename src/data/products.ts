@@ -59,6 +59,8 @@ export type Product = {
   /** Colour used for the product tile when there is no pack photo. */
   swatch: string;
   images?: { front: string; back: string; nutrition: string };
+  /** Designed 1200x1200 gallery images (scripts/product-slides), shown after the front of the pack. */
+  gallery?: { src: string; label: string }[];
   /** Loose spice on a wooden scoop, shown beside the pack. */
   scoop?: string;
   featured?: boolean;
@@ -115,6 +117,10 @@ const featured: Product[] = [
     ],
     swatch: "#f2b705",
     images: img("turmeric-powder"),
+    gallery: ["hero", "lifestyle", "ingredient", "applications", "features", "recipe"].map((k, i) => ({
+      src: `/products/turmeric-powder/gallery/0${i + 1}-${k}.webp`,
+      label: k[0].toUpperCase() + k.slice(1),
+    })),
     scoop: "/images/scoop-turmeric.webp",
     featured: true,
   },

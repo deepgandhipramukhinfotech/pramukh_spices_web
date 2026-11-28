@@ -36,6 +36,8 @@
 
   --font-sans: var(--font-inter);
   --font-display: var(--font-poppins);
+  /* Big headlines. To go back to the old look, set this to var(--font-poppins). */
+  --font-serif: var(--font-fraunces);
 }
 
 /*
@@ -61,7 +63,10 @@
 }
 
 body {
-  background: var(--background);
+  /* Cream base with a faint paper grain, like printed packaging.
+     White cards and coloured bands sit on top and stay clean. */
+  background-color: var(--background);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.25 0 0 0 0 0.12 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   color: var(--foreground);
 }
 
@@ -158,6 +163,59 @@ h3 {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Smooth scrolling for in-page links (#sections). Native speed, not slowed. */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Page fades between routes (React <ViewTransition default="page-fade">).
+   Kept short on purpose: old page leaves in 120ms, new one arrives in 200ms. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none; /* header and footer stay still */
+}
+/* Header, WhatsApp button and progress bar get their own layers, painted
+   above the fading page and swapped instantly, so they never blink. */
+::view-transition-group(site-header),
+::view-transition-group(whatsapp-fab),
+::view-transition-group(scroll-progress) {
+  z-index: 100;
+  animation: none;
+}
+::view-transition-old(site-header),
+::view-transition-old(whatsapp-fab),
+::view-transition-old(scroll-progress) {
+  display: none;
+}
+::view-transition-new(site-header),
+::view-transition-new(whatsapp-fab),
+::view-transition-new(scroll-progress) {
+  animation: none;
+}
+::view-transition-old(.page-fade) {
+  animation: 120ms ease-out both pk-page-out;
+}
+::view-transition-new(.page-fade) {
+  animation: 200ms cubic-bezier(0.16, 1, 0.3, 1) 60ms both pk-page-in;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(.page-fade),
+  ::view-transition-new(.page-fade) {
+    animation: none;
+  }
+}
+@keyframes pk-page-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes pk-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
 }
 

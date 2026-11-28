@@ -39,7 +39,7 @@ export function CollectionShowcase() {
 
         <div className="mx-auto max-w-xl text-center">
           <p className="eyebrow">The Pramukh range</p>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-brand-ink sm:text-4xl">
+          <h2 className="mt-3 font-serif text-3xl font-semibold tracking-[-0.01em] text-brand-ink sm:text-4xl">
             Explore our spice collection
           </h2>
         </div>

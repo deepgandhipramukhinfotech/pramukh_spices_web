@@ -5,6 +5,8 @@ import { CollectionShowcase } from "@/components/home/collection-showcase";
 import { HeroBanners } from "@/components/home/hero-banners";
 import { LeaderVisual } from "@/components/home/leader-visual";
 import { SpiceBoxFaq } from "@/components/home/spice-box-faq";
+import { SpiceSpotlight } from "@/components/home/spice-spotlight";
+import { Testimonials } from "@/components/home/testimonials";
 import { ProcessSteps } from "@/components/home/process-steps";
 import { PackVisual } from "@/components/product/pack-visual";
 import { ProductHotspot } from "@/components/product/product-hotspot";
@@ -176,7 +178,7 @@ export default function Home() {
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(20_8_4/0.85)_0%,rgb(20_8_4/0.55)_50%,rgb(20_8_4/0.1)_100%)]" />
         <div className="container-page py-24 text-white">
           <p data-reveal className="eyebrow-light">A pinch of truth</p>
-          <h2 data-reveal style={revealDelay(120)} className="mt-4 max-w-2xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
+          <h2 data-reveal style={revealDelay(120)} className="mt-4 max-w-2xl font-serif text-4xl font-semibold leading-[1.05] tracking-[-0.01em] sm:text-6xl">
             Real flavour. Real colour. Nothing else.
           </h2>
           <p data-reveal style={revealDelay(240)} className="mt-6 max-w-xl text-lg text-white/85">
@@ -193,7 +195,7 @@ export default function Home() {
         <LeaderVisual />
         <div>
           <p className="eyebrow">“Pramukh” means leader</p>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-brand-ink sm:text-4xl">
+          <h2 className="mt-3 font-serif text-3xl font-semibold tracking-[-0.01em] text-brand-ink sm:text-4xl">
             Leading with quality since {company.since}
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-muted">
@@ -230,6 +232,8 @@ export default function Home() {
 
       <ProcessSteps />
 
+      <SpiceSpotlight />
+
       {/* Recipes */}
       <section className="container-page py-20 sm:py-24">
         <SectionHeading
@@ -249,7 +253,7 @@ export default function Home() {
         <div data-reveal className="grid gap-10 rounded-[2rem] border border-line bg-white p-8 sm:p-12 lg:grid-cols-[1fr_1.2fr]">
           <div>
             <p className="eyebrow">Global export presence</p>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-brand-ink">Indian flavour, shipped worldwide</h2>
+            <h2 className="mt-3 font-serif text-3xl font-semibold tracking-[-0.01em] text-brand-ink">Indian flavour, shipped worldwide</h2>
             <p className="mt-4 leading-relaxed text-muted">
               We supply retailers, distributors and importers with private and Pramukh-branded spices that meet
               international food safety standards.
@@ -269,6 +273,8 @@ export default function Home() {
         </div>
       </section>
 
+      <Testimonials />
+
       <SpiceBoxFaq />
 
       {/* CTA */}
@@ -276,7 +282,7 @@ export default function Home() {
         <div data-reveal="scale" className="relative overflow-hidden rounded-[2rem] bg-[radial-gradient(120%_140%_at_100%_0%,#ffd56a,#f7b928_45%,#e9a21b)] px-8 py-14 sm:px-14">
           <Sunburst color="#fff" rays={20} className="absolute -right-40 -top-40 size-[40rem] opacity-30" />
           <div className="relative max-w-2xl">
-            <h2 className="font-display text-3xl font-extrabold tracking-tight text-brand-ink sm:text-4xl">
+            <h2 className="font-serif text-3xl font-semibold tracking-[-0.01em] text-brand-ink sm:text-4xl">
               Looking for a spice partner for your store or import business?
             </h2>
             <p className="mt-4 text-lg text-brand-ink/80">

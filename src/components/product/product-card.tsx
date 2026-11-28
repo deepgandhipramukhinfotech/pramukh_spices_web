@@ -7,6 +7,7 @@ import type { Product } from "@/data/products";
 import { SCOOP_SIZE } from "@/lib/media";
 import { IllustrationChip, PackVisual } from "./pack-visual";
 import { SizePicker } from "./size-picker";
+import { AddToEnquiry } from "@/components/enquiry/add-to-enquiry";
 
 /**
  * Catalogue card: clean pack shot, quick-view eye, title and selectable pack sizes.
@@ -127,10 +128,11 @@ function QuickView({
           </p>
           <SizePicker sizes={product.sizes} value={size} onChange={setSize} className="mt-2" />
           <div className="mt-auto flex flex-wrap gap-3 pt-8">
-            <Link href={`/products/${product.slug}`} className="btn btn-primary">
+            <AddToEnquiry slug={product.slug} size={size} />
+            <Link href={`/products/${product.slug}`} className="btn btn-outline">
               View full details
             </Link>
-            <button type="button" onClick={() => ref.current?.close()} className="btn btn-outline">
+            <button type="button" onClick={() => ref.current?.close()} className="px-2 font-display text-sm font-semibold text-muted underline-offset-4 hover:text-brand-ink hover:underline">
               Close
             </button>
           </div>

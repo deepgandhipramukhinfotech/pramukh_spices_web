@@ -26,7 +26,7 @@ export default async function RecipePage({ params }: PageProps<"/resources/recip
         <div>
           <Link href="/resources#recipes" className="text-sm font-semibold text-chilli-600">← All recipes</Link>
           <p className="eyebrow mt-6">Recipe</p>
-          <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight text-brand-ink sm:text-5xl">{recipe.title}</h1>
+          <h1 className="mt-3 font-serif text-4xl font-semibold tracking-[-0.01em] text-brand-ink sm:text-5xl">{recipe.title}</h1>
           <p className="mt-4 text-lg leading-relaxed text-muted">{recipe.excerpt}</p>
           <dl className="mt-8 flex flex-wrap gap-3">
             {[
@@ -41,7 +41,7 @@ export default async function RecipePage({ params }: PageProps<"/resources/recip
             ))}
           </dl>
         </div>
-        <CoverArt tint={recipe.tint} slugs={recipe.uses} className="h-80 rounded-[2rem] sm:h-96" />
+        <CoverArt tint={recipe.tint} slugs={recipe.uses} photo={recipe.photo} corner={!!recipe.photo} className="h-80 rounded-[2rem] sm:h-96" />
       </header>
 
       <div className="container-page grid gap-10 py-8 lg:grid-cols-[1fr_1.6fr]">

@@ -12,6 +12,10 @@ export type Recipe = {
   ingredients: string[];
   steps: string[];
   tint: string;
+  /** Photo of the finished dish (free Unsplash License: commercial use, no credit required). */
+  photo?: string;
+  /** Where the photo came from, kept for our records. */
+  photoSource?: string;
 };
 
 export type Post = {
@@ -57,6 +61,8 @@ export const recipes: Recipe[] = [
       "For the tadka, heat the remaining ghee until smoking, take it off the heat and stir in the rest of the Kashmiri chilli. Pour over the dal and serve with rice.",
     ],
     tint: "#f2b705",
+    photo: "/images/recipes/dal-tadka.webp",
+    photoSource: "https://unsplash.com/photos/O_MFjbig3hA (Anil Sharma)",
   },
   {
     slug: "paneer-butter-masala",
@@ -83,6 +89,8 @@ export const recipes: Recipe[] = [
       "Finish with crushed kasuri methi and cream. Serve with naan or jeera rice.",
     ],
     tint: "#d3272c",
+    photo: "/images/recipes/paneer-butter-masala.webp",
+    photoSource: "https://unsplash.com/photos/gml9g1kRQcM (Kalyani Akella)",
   },
   {
     slug: "masala-chaas",
@@ -106,6 +114,8 @@ export const recipes: Recipe[] = [
       "Serve chilled with an extra pinch of jeera on top.",
     ],
     tint: "#8b5a2b",
+    photo: "/images/recipes/masala-chaas.webp",
+    photoSource: "https://unsplash.com/photos/0sz-sfC_ekc (Mario Raj)",
   },
   {
     slug: "chilli-garlic-chutney",
@@ -129,6 +139,8 @@ export const recipes: Recipe[] = [
       "Heat oil until just smoking and pour over the chutney. Keeps for a week in the fridge.",
     ],
     tint: "#a5121a",
+    photo: "/images/recipes/chilli-garlic-chutney.webp",
+    photoSource: "https://unsplash.com/photos/gie59CNUoqY (Kalindu Waranga)",
   },
 ];
 
@@ -139,8 +151,9 @@ export const posts: Post[] = [
     excerpt: "Heat is the enemy of aroma. Here is how cold grinding keeps the essential oils in your masala.",
     date: "2026-10-08",
     readTime: "4 min read",
-    cover: "coriander-powder",
-    tint: "#8a9a3b",
+    // Turmeric pack on the turmeric photo, so pack and background match.
+    cover: "turmeric-powder",
+    tint: "#f2b705",
     photo: "/images/turmeric-mound.webp",
     sections: [
       {

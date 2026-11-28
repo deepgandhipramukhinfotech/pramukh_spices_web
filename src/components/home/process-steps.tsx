@@ -124,16 +124,16 @@ const CARD = "#fdf1d8";
  */
 export function ProcessSteps() {
   return (
-    <section className="relative isolate overflow-hidden bg-cream py-20 sm:py-24">
-      {/* soft background shapes */}
-      <span
+    <section className="relative isolate overflow-hidden py-20 sm:py-24">
+      {/* soft background shapes, faded out at the top and bottom edges so
+          they never end in a hard line where the section is clipped */}
+      <div
         aria-hidden="true"
-        className="absolute -left-40 -top-32 -z-10 size-[22rem] sm:size-[34rem] rounded-full bg-blush"
-      />
-      <span
-        aria-hidden="true"
-        className="absolute -bottom-48 right-[-10rem] -z-10 size-[24rem] sm:size-[40rem] rounded-full bg-[#fdf3e1]"
-      />
+        className="pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,transparent,black_22%,black_78%,transparent)]"
+      >
+        <span className="absolute -left-40 -top-32 size-[22rem] rounded-full bg-blush sm:size-[34rem]" />
+        <span className="absolute -bottom-48 right-[-10rem] size-[24rem] rounded-full bg-[#fdf3e1] sm:size-[40rem]" />
+      </div>
 
       <div className="container-page">
         <div
@@ -142,7 +142,7 @@ export function ProcessSteps() {
         >
           <div className="max-w-2xl">
             <p className="eyebrow">From farm to pack</p>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-brand-ink sm:text-4xl">
+            <h2 className="mt-3 font-serif text-3xl font-semibold tracking-[-0.01em] text-brand-ink sm:text-4xl">
               From whole spice to sealed pack. Here&rsquo;s what happens.
             </h2>
           </div>

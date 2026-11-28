@@ -29,7 +29,7 @@ export function SectionHeading({
     >
       <div className="max-w-2xl">
         {eyebrow && <p className={dark ? "eyebrow-light" : "eyebrow"}>{eyebrow}</p>}
-        <h2 className={`mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl ${dark ? "text-white" : "text-brand-ink"}`}>{title}</h2>
+        <h2 className={`mt-3 font-serif text-3xl font-semibold tracking-[-0.01em] sm:text-4xl ${dark ? "text-white" : "text-brand-ink"}`}>{title}</h2>
         {children && <div className={`mt-4 text-base leading-relaxed ${dark ? "text-white/75" : "text-muted"}`}>{children}</div>}
       </div>
       {action}
@@ -61,7 +61,7 @@ export function PageHero({
       <Sunburst color="#fff" rays={20} className="absolute -right-40 -top-56 -z-10 size-[45rem] opacity-[0.14]" />
       <div className="container-page py-16 sm:py-24">
         <p data-reveal className="eyebrow-light">{eyebrow}</p>
-        <h1 data-reveal style={revealDelay(120)} className="mt-3 max-w-3xl font-display text-4xl font-extrabold tracking-tight sm:text-5xl">{title}</h1>
+        <h1 data-reveal style={revealDelay(120)} className="mt-3 max-w-3xl font-serif text-4xl font-semibold tracking-[-0.01em] sm:text-5xl">{title}</h1>
         {children && <div data-reveal style={revealDelay(240)} className="mt-4 max-w-2xl text-lg leading-relaxed text-white/85">{children}</div>}
       </div>
     </section>

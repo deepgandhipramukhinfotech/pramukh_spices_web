@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { company, nav } from "@/data/site";
 import { Logo } from "./logo";
+import { EnquiryBadge } from "@/components/enquiry/add-to-enquiry";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -65,7 +66,7 @@ export function SiteHeader() {
 
   return (
     <header
-      className={`sticky top-0 z-40 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform focus-within:translate-y-0 ${isHidden ? "-translate-y-full" : "translate-y-0"}`}
+      className={`sticky top-0 z-40 [view-transition-name:site-header] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform focus-within:translate-y-0 ${isHidden ? "-translate-y-full" : "translate-y-0"}`}
     >
       <div className="bg-chilli-700 text-[0.8125rem] text-white/90">
         <div className="container-page flex h-9 items-center justify-between gap-4">
@@ -109,6 +110,7 @@ export function SiteHeader() {
           </nav>
 
           <div className="flex items-center gap-3">
+            <EnquiryBadge />
             <Link
               href="/contact"
               className="hidden rounded-full bg-chilli-600 px-5 py-2.5 font-display text-sm font-semibold text-white transition hover:bg-chilli-700 sm:inline-flex"

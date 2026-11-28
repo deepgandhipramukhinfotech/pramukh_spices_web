@@ -33,7 +33,7 @@ export function SpiceBoxFaq() {
         {/* left: heading, spice box, help */}
         <div className="lg:sticky lg:top-28 lg:self-start">
           <p className="eyebrow">Ask the spice box</p>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-brand-ink sm:text-4xl">
+          <h2 className="mt-3 font-serif text-3xl font-semibold tracking-[-0.01em] text-brand-ink sm:text-4xl">
             Questions about Pramukh? <span className="text-chilli-600">Answered.</span>
           </h2>
           <p className="mt-4 max-w-md leading-relaxed text-muted">

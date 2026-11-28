@@ -31,7 +31,7 @@ const banners: Banner[] = [
     id: "flavours",
     eyebrow: "Since 2011 · Vadodara to the world",
     title: "Bringing India’s finest flavours to the world",
-    body: "Ground spices, masalas and whole spices from Pramukh Food Exports, made for Indian kitchens and shipped to Canada, the UK, the UAE and Australia.",
+    body: "Ground spices, masalas and whole spices from Pramukh Food Exports, made for Indian kitchens and shipped to Australia, Canada, the UK and the UAE.",
     cta: { href: "/products", label: "Explore our range" },
     secondary: { href: "/about", label: "Our story" },
     theme: "red",
@@ -173,11 +173,11 @@ export function HeroBanners() {
                 <div className="max-w-xl transition duration-700 ease-out group-data-[active=false]/slide:translate-y-4 group-data-[active=false]/slide:opacity-0">
                   <p className={`font-display text-xs font-semibold uppercase tracking-[0.18em] ${t.eyebrow}`}>{b.eyebrow}</p>
                   {i === 0 ? (
-                    <h1 className={`mt-4 font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl ${t.text}`}>
+                    <h1 className={`mt-4 font-serif text-4xl font-semibold leading-[1.05] tracking-[-0.01em] sm:text-5xl lg:text-6xl ${t.text}`}>
                       {b.title}
                     </h1>
                   ) : (
-                    <h2 className={`mt-4 font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl ${t.text}`}>
+                    <h2 className={`mt-4 font-serif text-4xl font-semibold leading-[1.05] tracking-[-0.01em] sm:text-5xl lg:text-6xl ${t.text}`}>
                       {b.title}
                     </h2>
                   )}

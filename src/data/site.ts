@@ -14,6 +14,8 @@ export const company = {
     lng: 73.153624,
   },
   phone: { display: "+91 72111 42007", href: "tel:+917211142007" },
+  /** WhatsApp number in international format, digits only. Assumed same as the phone line; confirm. */
+  whatsapp: "917211142007",
   email: "info@pramukhfood.com",
   hours: [
     { day: "Monday", time: "9 AM – 5 PM" },
@@ -24,7 +26,8 @@ export const company = {
     { day: "Saturday", time: "9 AM – 5 PM" },
     { day: "Sunday", time: "Closed" },
   ],
-  exportMarkets: ["Canada", "United Kingdom", "UAE", "Australia"],
+  /** Australia first: it is our main export market. Every list on the site follows this order. */
+  exportMarkets: ["Australia", "Canada", "United Kingdom", "UAE"],
   certifications: [
     { name: "FSSAI", logo: "/certifications/fssai.webp", detail: "Food Safety and Standards Authority of India" },
     { name: "ISO 9001:2015", logo: "/certifications/iso-9001.webp", detail: "Quality management system" },
@@ -46,3 +49,7 @@ export const nav = [
   { href: "/resources", label: "Recipes & Blog" },
   { href: "/contact", label: "Contact" },
 ];
+
+/** WhatsApp chat link with an optional pre-filled message. */
+export const whatsappUrl = (text?: string) =>
+  `https://wa.me/${company.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ""}`;

@@ -192,7 +192,7 @@ export function ValuesBento() {
             className="absolute -right-48 -top-48 -z-10 size-[34rem] opacity-25 transition duration-1000 ease-out group-hover:rotate-12 group-hover:opacity-70"
           />
           <p className="eyebrow">What we stand for</p>
-          <h2 className="mt-4 max-w-md font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-brand-ink sm:text-5xl">
+          <h2 className="mt-4 max-w-md font-serif text-4xl font-semibold leading-[1.05] tracking-[-0.01em] text-brand-ink sm:text-5xl">
             Quality means <span className="text-chilli-600">everything.</span>
           </h2>
           <p className="mt-5 max-w-md text-lg leading-relaxed text-muted">

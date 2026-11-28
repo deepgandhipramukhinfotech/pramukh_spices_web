@@ -25,7 +25,7 @@ export default async function PostPage({ params }: PageProps<"/resources/blog/[s
         <p className="eyebrow mt-6">
           {formatDate(post.date)} · {post.readTime}
         </p>
-        <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight text-brand-ink sm:text-5xl">{post.title}</h1>
+        <h1 className="mt-3 font-serif text-4xl font-semibold tracking-[-0.01em] text-brand-ink sm:text-5xl">{post.title}</h1>
         <p className="mt-4 text-xl leading-relaxed text-muted">{post.excerpt}</p>
         <CoverArt tint={post.tint} slugs={post.covers ?? [post.cover]} photo={post.photo} className="mt-10 h-72 rounded-[2rem] sm:h-96" />
         <div className="mx-auto mt-12 max-w-[65ch] space-y-10">
