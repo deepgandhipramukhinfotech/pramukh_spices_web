@@ -64,7 +64,11 @@ const slides = {
 
   // 2. Lifestyle: pack on a real photo of the spice.
   lifestyle: () => `<div class="s">
-    <img src="${pub(p.photo)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+    ${p.photo
+      ? `<img src="${pub(p.photo)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`
+      : /* no photo of this spice yet: warm wood-tone studio with a large scoop */
+        `<div style="position:absolute;inset:0;background:radial-gradient(80% 80% at 60% 70%,${p.deep} 0%,#3a2414 55%,#1c110a 100%)"></div>
+         <img src="${pub(p.scoop)}" style="position:absolute;left:330px;bottom:-40px;width:640px;transform:rotate(-10deg);filter:drop-shadow(0 30px 30px rgba(0,0,0,.5))">`}
     <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,10,4,.75) 0%,rgba(20,10,4,.25) 55%,transparent)"></div>
     <div style="position:absolute;left:80px;top:110px;width:500px">
       <p class="hand" style="font-size:92px;color:${p.accent}">${p.lifestyleTitle}</p>
@@ -78,7 +82,7 @@ const slides = {
     <img class="doodle" src="${pub("images/line-art/star-anise.webp")}" style="right:40px;top:30px;width:200px">
     <img class="doodle" src="${pub("images/line-art/cinnamon-sticks.webp")}" style="left:-30px;bottom:300px;width:240px;transform:rotate(20deg)">
     <div style="position:absolute;left:90px;top:120px;width:560px">
-      <p class="hand" style="font-size:104px;color:${p.accent}">${p.claims.join(". ")}.</p>
+      <p class="hand" style="font-size:${p.claims.join(". ").length > 20 ? 76 : 104}px;color:${p.accent}">${p.claims.join(". ")}.</p>
       <p style="margin-top:28px;font-size:30px;line-height:1.5;color:rgba(255,255,255,.88)">${p.ingredientBody}</p>
     </div>
     <p class="hand" style="position:absolute;left:110px;top:640px;font-size:64px;color:${p.accent}">Key ingredient</p>
@@ -123,7 +127,7 @@ const slides = {
 
   // 6. Recipe card (chalkboard), from the site's recipe data.
   recipe: () => `<div class="s chalk">
-    <p class="hand" style="position:absolute;left:0;right:0;top:70px;text-align:center;font-size:88px;color:${p.accent}">• Recipe: ${recipe.title.replace(/^Dhaba-Style /, "")} •</p>
+    <p class="hand" style="position:absolute;left:0;right:0;top:70px;text-align:center;font-size:${(p.recipeTitle ?? recipe.title).length > 16 ? 68 : 88}px;color:${p.accent}">• Recipe: ${p.recipeTitle ?? recipe.title} •</p>
     <img class="dish" src="${pub(recipe.photo)}" style="left:70px;top:270px;width:440px;height:440px">
     <div style="position:absolute;left:570px;top:250px;right:60px">
       <p style="font-size:44px;font-weight:600;color:${p.accent}">Ingredients</p>

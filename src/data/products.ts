@@ -72,6 +72,13 @@ const img = (slug: string) => ({
   nutrition: `/products/${slug}/nutrition.webp`,
 });
 
+/** Designed gallery images made by scripts/product-slides/render.mjs. */
+const gallery = (slug: string) =>
+  ["hero", "lifestyle", "ingredient", "applications", "features", "recipe"].map((k, i) => ({
+    src: `/products/${slug}/gallery/0${i + 1}-${k}.webp`,
+    label: k[0].toUpperCase() + k.slice(1),
+  }));
+
 const slugify = (s: string) =>
   s
     .toLowerCase()
@@ -96,6 +103,7 @@ const featured: Product[] = [
     uses: ["Curries and gravies", "Chutneys", "Farsan and namkeen", "Tadka"],
     swatch: "#c8161f",
     images: img("premium-chilli-powder"),
+    gallery: gallery("premium-chilli-powder"),
     scoop: "/images/scoop-red-chilli.webp",
     featured: true,
   },
@@ -117,10 +125,7 @@ const featured: Product[] = [
     ],
     swatch: "#f2b705",
     images: img("turmeric-powder"),
-    gallery: ["hero", "lifestyle", "ingredient", "applications", "features", "recipe"].map((k, i) => ({
-      src: `/products/turmeric-powder/gallery/0${i + 1}-${k}.webp`,
-      label: k[0].toUpperCase() + k.slice(1),
-    })),
+    gallery: gallery("turmeric-powder"),
     scoop: "/images/scoop-turmeric.webp",
     featured: true,
   },
@@ -143,6 +148,7 @@ const featured: Product[] = [
     ],
     swatch: "#a5121a",
     images: img("hot-chilli-powder"),
+    gallery: gallery("hot-chilli-powder"),
     scoop: "/images/scoop-red-chilli.webp",
     featured: true,
   },
@@ -165,6 +171,7 @@ const featured: Product[] = [
     ],
     swatch: "#8a9a3b",
     images: img("coriander-powder"),
+    gallery: gallery("coriander-powder"),
     scoop: "/images/scoop-coriander.webp",
     featured: true,
   },
@@ -186,6 +193,7 @@ const featured: Product[] = [
     ],
     swatch: "#d3272c",
     images: img("kashmiri-chilli-powder"),
+    gallery: gallery("kashmiri-chilli-powder"),
     scoop: "/images/scoop-red-chilli.webp",
     featured: true,
   },
@@ -202,6 +210,7 @@ const featured: Product[] = [
     uses: ["Raita and chaas", "Dal and rajma", "Chaat", "Jeera rice"],
     swatch: "#8b5a2b",
     images: img("cumin-powder"),
+    gallery: gallery("cumin-powder"),
     scoop: "/images/scoop-cumin.webp",
     featured: true,
   },

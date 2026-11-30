@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Product } from "@/data/products";
 import { PACK_SIZE } from "@/lib/media";
 import { IllustrationChip, PackVisual } from "./pack-visual";
@@ -28,6 +28,27 @@ export function ProductGallery({ product }: { product: Product }) {
   const [zoomed, setZoomed] = useState(false);
   const [origin, setOrigin] = useState("50% 50%");
   const frame = useRef<HTMLDivElement>(null);
+  const rail = useRef<HTMLUListElement>(null);
+
+  // Keep the chosen thumbnail in view inside the scrolling rail.
+  useEffect(() => {
+    // Scrolls the rail only, never the page.
+    const r = rail.current;
+    const el = r?.children[active] as HTMLElement | undefined;
+    if (!r || !el) return;
+    const vertical = r.scrollHeight > r.clientHeight;
+    r.scrollTo({
+      [vertical ? "top" : "left"]: vertical
+        ? el.offsetTop - r.offsetTop - (r.clientHeight - el.offsetHeight) / 2
+        : el.offsetLeft - r.offsetLeft - (r.clientWidth - el.offsetWidth) / 2,
+      behavior: "smooth",
+    });
+  }, [active]);
+
+  const show = (i: number) => {
+    setActive((i + views.length) % views.length);
+    setZoomed(false);
+  };
 
   const track = (clientX: number, clientY: number) => {
     const r = frame.current?.getBoundingClientRect();
@@ -93,15 +114,17 @@ export function ProductGallery({ product }: { product: Product }) {
 
   return (
     <div className="flex flex-col-reverse gap-4 sm:flex-row">
-      <ul className="flex gap-3 sm:flex-col" aria-label="Product images">
+      {/* Rail shows about 5 thumbnails, then scrolls: sideways on phones, down on larger screens. */}
+      <ul
+        ref={rail}
+        className="flex shrink-0 snap-x gap-3 overflow-x-auto overscroll-contain pb-1 [scrollbar-width:thin] sm:max-h-[31rem] sm:snap-y sm:flex-col sm:overflow-x-visible sm:overflow-y-auto sm:pb-0 sm:pr-1"
+        aria-label="Product images"
+      >
         {views.map((v, i) => (
-          <li key={v.key}>
+          <li key={v.key} className="shrink-0 snap-start">
             <button
               type="button"
-              onClick={() => {
-                setActive(i);
-                setZoomed(false);
-              }}
+              onClick={() => show(i)}
               aria-label={`Show ${v.label}`}
               aria-pressed={i === active}
               className={`flex size-20 items-center justify-center overflow-hidden rounded-2xl border bg-white p-1.5 transition ${
@@ -137,6 +160,23 @@ export function ProductGallery({ product }: { product: Product }) {
           />
         </div>
         {hint}
+        {views.length > 1 &&
+          [
+            { label: "Previous image", d: "M15 6l-6 6 6 6", to: active - 1, side: "left-3" },
+            { label: "Next image", d: "M9 6l6 6-6 6", to: active + 1, side: "right-3" },
+          ].map((b) => (
+            <button
+              key={b.label}
+              type="button"
+              aria-label={b.label}
+              onClick={() => show(b.to)}
+              className={`absolute ${b.side} top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/60 text-brand-ink opacity-60 shadow-sm backdrop-blur-sm transition hover:bg-white hover:opacity-100 focus-visible:opacity-100`}
+            >
+              <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d={b.d} />
+              </svg>
+            </button>
+          ))}
       </div>
     </div>
   );
