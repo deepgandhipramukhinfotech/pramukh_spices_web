@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { ContactForm } from "@/components/site/contact-form";
 import { IconBadge } from "@/components/ui/icon-badge";
 import { Icon } from "@/components/ui/icons";
 import { PageHero } from "@/components/ui/section-heading";
 import { company, mapsEmbedUrl, mapsLinkUrl } from "@/data/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact Us",
   description: `Contact ${company.legalName}, Vadodara, for trade, export and private-label spice enquiries.`,
-};
+  path: "/contact",
+  image: "contact",
+});
 
 export default function ContactPage() {
   return (

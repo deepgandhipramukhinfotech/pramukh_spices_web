@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PostCard, RecipeCard } from "@/components/resources/cards";
 import { PageHero, SectionHeading } from "@/components/ui/section-heading";
 import { posts, recipes } from "@/data/resources";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Recipes & Blog",
   description:
     "Indian recipes made with Pramukh spices, and guides to choosing, using and storing spices.",
-};
+  path: "/resources",
+  image: "resources",
+});
 
 export default function ResourcesPage() {
   return (

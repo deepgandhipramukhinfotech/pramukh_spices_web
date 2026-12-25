@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { MissionVision } from "@/components/about/mission-vision";
@@ -12,10 +13,12 @@ import { company } from "@/data/site";
 import { PACK_SIZE } from "@/lib/media";
 import { stagger } from "@/lib/reveal";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About Us",
   description: `${company.legalName}: manufacturer, exporter and supplier of premium Indian spices from Vadodara since ${company.since}.`,
-};
+  path: "/about",
+  image: "about",
+});
 
 const reasons = [
   { title: "Wide product range", body: "Spices, masalas and whole spices in pack sizes from 50 g to 5 kg, to meet the needs of homes, stores and importers." },

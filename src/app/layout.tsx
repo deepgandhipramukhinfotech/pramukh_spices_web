@@ -5,6 +5,7 @@ import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { RevealObserver } from "@/components/motion/reveal-observer";
 import { FloatingContact } from "@/components/site/floating-contact";
+import { pageMetadata, siteUrl } from "@/lib/seo";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
@@ -21,15 +22,18 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  // Used to build absolute links for share previews. Set NEXT_PUBLIC_SITE_URL to the live domain.
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://pramukhfood.com"),
-  openGraph: { siteName: "Pramukh Spices", type: "website", locale: "en_IN" },
+  // Share preview of the home page, also used by any page without its own.
+  ...pageMetadata({
+    description:
+      "Pramukh Spices by Pramukh Food Exports Pvt. Ltd., Vadodara. Ground spices, blended masalas and whole spices, made in India and exported worldwide since 2011.",
+    path: "/",
+    image: "home",
+  }),
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Pramukh Spices | Quality Means Everything",
     template: "%s | Pramukh Spices",
   },
-  description:
-    "Pramukh Spices by Pramukh Food Exports Pvt. Ltd., Vadodara. Ground spices, blended masalas and whole spices, made in India and exported worldwide since 2011.",
 };
 
 /**
