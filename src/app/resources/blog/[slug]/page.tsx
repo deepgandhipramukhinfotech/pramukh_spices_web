@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CoverArt, PostCard, formatDate } from "@/components/resources/cards";
@@ -10,7 +11,14 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/resources/blog/[slug]">): Promise<Metadata> {
   const post = getPost((await params).slug);
-  return post ? { title: post.title, description: post.excerpt } : {};
+  if (!post) return {};
+  return pageMetadata({
+    title: post.title,
+    description: post.excerpt,
+    path: `/resources/blog/${post.slug}`,
+    image: `blog/${post.slug}`,
+    type: "article",
+  });
 }
 
 export default async function PostPage({ params }: PageProps<"/resources/blog/[slug]">) {

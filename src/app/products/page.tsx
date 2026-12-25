@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { ProductsBrowser } from "@/components/product/products-browser";
 import { PageHero } from "@/components/ui/section-heading";
 import { products } from "@/data/products";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Products",
   description: "Ground spices, blended masalas and whole spices from Pramukh, in pack sizes from 50 g to 5 kg.",
-};
+  path: "/products",
+  image: "products",
+});
 
 export default function ProductsPage() {
   return (

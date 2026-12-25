@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProductCard } from "@/components/product/product-card";
@@ -16,7 +17,12 @@ export async function generateMetadata({ params }: PageProps<"/products/[slug]">
   const { slug } = await params;
   const product = getProduct(slug);
   if (!product) return {};
-  return { title: product.name, description: product.description };
+  return pageMetadata({
+    title: product.name,
+    description: product.description,
+    path: `/products/${slug}`,
+    image: `products/${slug}`,
+  });
 }
 
 export default async function ProductPage({ params }: PageProps<"/products/[slug]">) {

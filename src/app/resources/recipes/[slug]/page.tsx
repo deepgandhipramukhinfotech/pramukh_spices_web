@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProductCard } from "@/components/product/product-card";
@@ -12,7 +13,14 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/resources/recipes/[slug]">): Promise<Metadata> {
   const recipe = getRecipe((await params).slug);
-  return recipe ? { title: recipe.title, description: recipe.excerpt } : {};
+  if (!recipe) return {};
+  return pageMetadata({
+    title: recipe.title,
+    description: recipe.excerpt,
+    path: `/resources/recipes/${recipe.slug}`,
+    image: `recipes/${recipe.slug}`,
+    type: "article",
+  });
 }
 
 export default async function RecipePage({ params }: PageProps<"/resources/recipes/[slug]">) {
